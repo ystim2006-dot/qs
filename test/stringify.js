@@ -15,6 +15,15 @@ var hasProto = require('has-proto')();
 var hasBigInt = require('has-bigints')();
 
 test('stringify()', function (t) {
+    t.test('undefined indices preserves the default array format (#660)', function (st) {
+        var input = { a: [1, 2] };
+        st.equal(qs.stringify(input, { indices: undefined }), 'a%5B0%5D=1&a%5B1%5D=2');
+        st.equal(qs.stringify(input, { indices: false }), 'a=1&a=2');
+        st.equal(qs.stringify(input, { indices: undefined, arrayFormat: 'brackets', encode: false }), 'a[]=1&a[]=2');
+        st.equal(qs.stringify(input, { indices: undefined, allowDots: true, allowDotsForNumbers: true }), 'a.0=1&a.1=2');
+        st.end();
+    });
+
     t.test('stringifies a querystring object', function (st) {
         st.equal(qs.stringify({ a: 'b' }), 'a=b');
         st.equal(qs.stringify({ a: 1 }), 'a=1');
